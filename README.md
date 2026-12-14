@@ -1,78 +1,57 @@
-![image](https://github.com/user-attachments/assets/8d94b93a-a78b-4e19-9e43-fb07bd440a7a)
+# VRain: Rainfall Design Tools
 
-# VRain — Rainfall Analysis Suite
+Seven Windows programs for rainfall data preparation, areal rainfall, storm
+analysis, frequency analysis and design rainfall. The interface is in Bahasa
+Indonesia and English.
 
-(c) Developed by [vempi](https://github.com/vempi). Publicly available for use without restrictions or charges.  
-By downloading the software, the user accepts full responsibility for its use.
+**Download:** [latest release](https://github.com/vempi/VRain/releases/latest)
+(choose `VRain_Suite_v2026-12.zip` under *Assets*). No installation and no
+Python needed. Extract everything into one folder, open `VRainMaster.exe`, then
+*File → Load Demo* and *Run*.
 
-Intended for hydrology and water resources practitioners:
-students, teachers, researchers, hydrologists, water resources engineers, and policy makers.
-
----
+**Documentation (Bahasa Indonesia):** https://hidro-docs.vercel.app/vrain
 
 ## Programs
 
-| Program | Description |
-|---|---|
-| **VRainPrep** | Rainfall data pre-processing (quality check, gap-filling, format conversion) |
-| **VRainStorm** | Storm event analysis and design storm derivation |
-| **VRainThiessen** | Thiessen polygon weighted-average areal rainfall |
-| **VRainFreq** | Rainfall frequency analysis (IDF curves, return periods, distribution fitting) |
+| Program | Version | What it does |
+|---|---|---|
+| **VRainMaster** | v.6 | Start here. Runs the whole analysis for many stations and writes a Word report |
+| **VRainBasin** | v.4 | Design storms per sub-basin from gridded rainfall, with HEC-HMS output |
+| **VRainFreq** | v.6 | Frequency analysis: Normal, Log-Normal, Gumbel, Log-Pearson III, GEV, with goodness-of-fit tests |
+| **VRainStorm** | v.5 | Storm events, dominant duration, Huff patterns, IDF and DDF curves |
+| **VRainThiessen** | v.3 | Thiessen polygons and station weights |
+| **VRainPrep** | v.3 | Cleans and aggregates rainfall tables |
+| **VRainDownload** | v.2 | Satellite rainfall (GPM IMERG, GSMaP) through Google Earth Engine |
 
----
+The result is a small file, `vrain_design_rainfall.json`, that the VBasin
+catchment model reads directly.
 
-## Download (Windows EXE)
+## Release 2026-12 corrects calculation errors
 
-> **Go to [Releases](https://github.com/vempi/VRain/releases) to download the latest compiled executables.**  
-> No Python installation required.
+All calculations were tested again for this release, and several errors in
+earlier versions were corrected. Design rainfall, areal reduction factors and
+Huff patterns can differ from earlier versions, so recompute any work in
+progress. The details are in the
+[release notes](https://github.com/vempi/VRain/releases/latest).
 
----
+## About the files in this repository
 
-## Run from Source
+The `src/`, `build/`, `demo/` and `help/` folders hold the older version of four
+programs, published in April 2026. They do **not** contain the corrections above.
+Use the programs from the release page, not this source code, for real work.
 
-**Requirements:** Python 3.10+
+## Terms of use
 
-```bash
-pip install -r requirements.txt
-```
+Free for education, research and technical work, including commercial work.
+Please do not redistribute, modify or sell the programs without written
+permission: share the link to this page instead. The full licence is in the ZIP.
+The software comes without warranty. Check the results before using them for
+design decisions.
 
-```bash
-python src/VRainPrep.py
-python src/VRainStorm.py
-python src/VRainThiessen.py
-python src/VRainFreq.py
-```
+If you use VRain in a report or publication, please cite:
 
----
+> Hendrawan, V. S. A. (2026). *VRain: Rainfall Design Tools* (version 2026.12).
+> Universitas Gadjah Mada. https://github.com/vempi/VRain
 
-## Build EXE
-
-```bash
-python -m venv venv_build
-venv_build\Scripts\pip install -r requirements.txt pyinstaller
-cd build
-build_exe.bat
-```
-
-Output EXEs will be in `dist/`.
-
----
-
-## Repository Structure
-
-```
-VRain/
-├── src/          # Main source files
-├── assets/       # Application icons
-├── build/        # PyInstaller spec files & build script
-├── demo/         # Sample input data
-├── help/         # User manuals
-└── archive/      # Legacy / old versions
-```
-
----
-
-## User Manuals
-
-See the [help/](help/) folder for user manuals (EN & ID).  
-Demo data available in [demo/](demo/).
+**Vempi Satriya Adi Hendrawan, Ph.D.**, Department of Civil and Environmental
+Engineering, Universitas Gadjah Mada · vempi@ugm.ac.id
